@@ -1,24 +1,38 @@
 {
-  "name": "svelte5-router-example",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
-  },
-  "devDependencies": {
-    "@sveltejs/vite-plugin-svelte": "^5.1.0",
-    "@tsconfig/svelte": "^5.0.4",
-    "svelte": "^5.34.9",
-    "svelte-check": "^4.2.2",
-    "typescript": "~5.8.3",
-    "prettier": "^3.6.2",
-    "prettier-plugin-svelte": "^3.4.0"
-  },
-  "dependencies": {
-    "@mateothegreat/svelte5-router": "^2.16.7"
-  }
+	"name": "svelte5-router-example",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"scripts": {
+		"start": "vite  --open",
+		"dev": "vite",
+		"format": "prettier --write .",
+		"build": "vite build",
+		"preview": "vite preview",
+		"check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
+		"lint": "eslint ."
+	},
+	"devDependencies": {
+		"@eslint/compat": "^1.4.0",
+		"@eslint/js": "^9.38.0",
+		"@sveltejs/vite-plugin-svelte": "^5.1.0",
+		"@tailwindcss/vite": "^4.1.14",
+		"@tsconfig/svelte": "^5.0.4",
+		"@types/node": "^22",
+		"eslint": "^9.38.0",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-svelte": "^3.12.4",
+		"globals": "^16.4.0",
+		"prettier": "^3.6.2",
+		"prettier-plugin-svelte": "^3.4.0",
+		"prettier-plugin-tailwindcss": "^0.7.1",
+		"svelte": "^5.34.9",
+		"svelte-check": "^4.2.2",
+		"tailwindcss": "^4.1.14",
+		"typescript": "~5.8.3",
+		"typescript-eslint": "^8.46.1"
+	},
+	"dependencies": {
+		"@mateothegreat/svelte5-router": "^2.16.7"
+	}
 }
