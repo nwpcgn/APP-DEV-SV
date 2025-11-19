@@ -1,79 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
+@import 'tailwindcss';
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+	--spacing-base-define: 1rem;
+	--page-width-define: 780px;
+	--page-width-sm-define: 360px;
+	--spacing-base: var(--spacing-base-define);
+	--spacing-xs: calc(var(--spacing-base) * 0.25);
+	--spacing-sm: calc(var(--spacing-base) * 0.5);
+	--spacing-md: calc(var(--spacing-base) * 0.75);
+	--spacing-lg: calc(var(--spacing-base) * 1.5);
+	--spacing-xl: calc(var(--spacing-base) * 2);
+	--spacing-clamp: clamp(var(--spacing-base), 2vw, var(--spacing-lg));
+	--content-space: var(--spacing-base);
+	--page-space: var(--content-space);
+	--page-width: var(--page-width-define);
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+	width: 100vw;
+	height: 100vh;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.img-grid {
+	--min: 68px;
+	--gap: 0.5rem;
+	display: grid;
+	grid-gap: var(--gap);
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min)), 1fr));
 }
 
-.card {
-  padding: 2em;
+.img-grid figure {
+	display: grid;
+	place-content: center;
+	aspect-ratio: 1/1;
+	border: 1px dashed red;
 }
 
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+svg.icon,
+svg.nwp-icon {
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	stroke-width: 0;
+	stroke: currentColor;
+	fill: currentColor;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+svg.icon,
+svg.nwp-icon {
+	font-size: var(--fs, 24px);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+svg.icon-lg {
+	--fs: 32px;
+}
+
+svg.icon-xl {
+	--fs: 48px;
+}
+
+svg.icon-sm {
+	--fs: 20px;
+}
+
+svg.icon-xs {
+	--fs: 16px;
+}
+
+.padded {
+	padding: var(--spacing-clamp);
+}
+
+.padded-flat {
+	padding: 0 clamp(1rem, 2vw, 2rem);
+}
+
+.padded-small {
+	padding: calc(clamp(1rem, 2vw, 2rem) * 0.5) clamp(1rem, 2vw, 2rem);
+}
+
+
+
+
+@media (max-width: 639px) {
+	.layout {
+		display: grid;
+		grid-template-columns: 1fr;
+		grid-template-rows: min-content 1fr min-content min-content;
+		grid-template-areas:
+			'app-bar'
+			'main'
+			'foo-bar'
+			'side-bar';
+		width: 100%;
+		height: 100%;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.main {
+		display: grid;
+		grid-template-columns: 1fr;
+		grid-template-rows: 1fr min-content;
+		gap: 0px 0px;
+		grid-template-areas:
+			'page'
+			'aside';
+		grid-area: main;
+		width: 100%;
+		height: 100%;
+		position: relative;
+		overflow: hidden;
+	}
+}
+
+@media (min-width: 640px) {
+	.layout {
+		display: grid;
+		grid-template-columns: 1fr min-content;
+		grid-template-rows: min-content 1fr min-content;
+		grid-auto-flow: row;
+		grid-template-areas:
+			'app-bar side-bar'
+			'main side-bar'
+			'foo-bar side-bar';
+		width: 100%;
+		height: 100%;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.main {
+		display: grid;
+		grid-template-columns: 1fr min-content;
+		grid-template-rows: 1fr;
+		grid-auto-flow: row;
+		grid-template-areas: 'page aside';
+		width: 100%;
+		height: 100%;
+		position: relative;
+		overflow: hidden;
+	}
+}
+
+.page {
+	grid-area: page;
+	width: 100%;
+	height: 100%;
+	position: relative;
+	overflow: hidden;
+}
+
+.aside {
+	grid-area: aside;
+}
+.app-bar {
+	grid-area: app-bar;
+}
+.foo-bar {
+	grid-area: foo-bar;
+}
+
+.side-bar {
+	grid-area: side-bar;
+}
+
+/* ------------------------------------------- DEVELOP ------------------------------------------ */
+
+.foo-bar {
+	background-color: oklch(70.4% 0.14 182.503);
+	padding: 1rem;
+	color: oklch(96.8% 0.007 247.896);
 }
